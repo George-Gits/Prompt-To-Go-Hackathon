@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-labelledby="title desc">
+  <title id="title">88 Windows &amp; Doors</title>
+  <desc id="desc">Typographic 88 Windows and Doors brand lockup</desc>
+  <rect width="420" height="100" fill="none"/>
+  <text x="0" y="74" fill="#17191b" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="800" letter-spacing="-7">88</text>
+  <path d="M139 17V83" stroke="#777d82" stroke-width="1.5"/>
+  <text x="160" y="46" fill="#17191b" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" letter-spacing="1.8">WINDOWS</text>
+  <text x="160" y="73" fill="#666d72" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" letter-spacing="2.3">&amp; DOORS</text>
+</svg>
