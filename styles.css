@@ -243,3 +243,13 @@ body{background:var(--paper)}
 .door-option{background:#d0d5d7}
 .image-arrow{background:#dfe3e4}
 .enquiry-draft{background:#d9dddf}
+
+/* Keep all interactive control labels readable on translucent glass surfaces. */
+.button,.header-cta,.menu-toggle,.menu-close,.round-cta,.back-to-top,
+.est88 button,.garage-motion-reset,.garage-motion-timeline button,
+.button:hover,.header-cta:hover,.menu-toggle:hover,.menu-close:hover,.round-cta:hover,.back-to-top:hover,
+.est88 button:hover,.garage-motion-reset:hover,.garage-motion-timeline button:hover,
+.garage-motion-timeline button.is-active,.garage-motion-timeline button.is-complete{
+  color:#000!important;
+  text-shadow:none;
+}
