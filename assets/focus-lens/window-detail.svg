@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b8c3c7"/><stop offset=".58" stop-color="#e6e4dd"/><stop offset="1" stop-color="#929d9a"/></linearGradient>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#d1d0c8"/><stop offset=".55" stop-color="#8e9290"/><stop offset="1" stop-color="#555d60"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#182a32"/><stop offset=".34" stop-color="#5f777a"/><stop offset=".68" stop-color="#273f43"/><stop offset="1" stop-color="#111a20"/></linearGradient>
+ <linearGradient id="reflection" x2="1" y2=".2"><stop stop-color="#dce5e2" stop-opacity=".55"/><stop offset=".35" stop-color="#dce5e2" stop-opacity=".08"/><stop offset=".7" stop-color="#eef2ed" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#68706d"/><stop offset="1" stop-color="#252c2d"/></linearGradient>
+ <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5"><feGaussianBlur stdDeviation="24"/></filter>
+ <pattern id="grain" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 8h38M0 27h38" stroke="#fff" stroke-opacity=".07"/><path d="M10 0v38M30 0v38" stroke="#20282a" stroke-opacity=".035"/></pattern>
+</defs>
+<rect width="1600" height="1200" fill="url(#sky)"/>
+<path d="M0 320 220 220 430 295 680 185 910 300 1160 190 1600 300V0H0Z" fill="#8d9a96" opacity=".35"/>
+<path d="M0 0h1600v1200H0Z" fill="url(#wall)" opacity=".84"/>
+<path d="M0 0h1600v1200H0Z" fill="url(#grain)"/>
+<path d="M0 875 1600 790v410H0Z" fill="url(#floor)"/>
+<ellipse cx="820" cy="950" rx="590" ry="120" fill="#11191b" opacity=".38" filter="url(#shadow)"/>
+<!-- deep-set architectural glazing -->
+<rect x="258" y="120" width="1085" height="850" fill="#343d40"/>
+<rect x="280" y="142" width="1040" height="806" fill="#0c1115"/>
+<rect x="302" y="164" width="996" height="762" fill="url(#glass)"/>
+<!-- distant trees and landscape seen through glazing -->
+<path d="M302 580 430 460 540 520 660 390 790 510 910 410 1050 540 1160 420 1298 530V926H302Z" fill="#243c38" opacity=".93"/>
+<path d="M302 670 480 590 630 650 780 545 920 640 1090 552 1298 660V926H302Z" fill="#415b50" opacity=".9"/>
+<path d="M302 760 480 700 650 745 830 660 1020 740 1170 675 1298 730V926H302Z" fill="#879186" opacity=".88"/>
+<path d="M302 824 520 775 700 812 880 752 1080 810 1298 770V926H302Z" fill="#b8b5a7" opacity=".65"/>
+<g fill="#1c302d" opacity=".95"><path d="M380 610q-80-150 5-290 74 100 36 285Z"/><path d="M460 630q-70-185 24-335 76 150 20 340Z"/><path d="M1080 630q-66-165 24-315 75 128 23 315Z"/><path d="M1180 640q-68-190 27-360 88 150 30 360Z"/></g>
+<rect x="302" y="164" width="996" height="762" fill="url(#reflection)"/>
+<path d="M420 164 695 164 515 926H302Z" fill="#fff" opacity=".11"/>
+<path d="M1030 164h135l-220 762H810Z" fill="#fff" opacity=".07"/>
+<!-- mullions and precision frame -->
+<rect x="768" y="164" width="20" height="762" fill="#101619"/>
+<rect x="302" y="546" width="996" height="18" fill="#101619"/>
+<rect x="258" y="120" width="1085" height="850" fill="none" stroke="#171e21" stroke-width="22"/>
+<path d="M248 112h1105M248 980h1105" stroke="#d7d8d1" stroke-opacity=".45" stroke-width="3"/>
+<!-- interior foreground -->
+<rect x="250" y="970" width="1100" height="20" fill="#151a1c"/>
+<path d="M0 1000 1600 920v280H0Z" fill="#353d3d" opacity=".5"/>
+<g opacity=".9"><path d="M1380 960q-20-170 22-260 62 86 36 260Z" fill="#283b31"/><path d="M1398 940q-80-85-120-90 22 104 120 134Z" fill="#4f644b"/><path d="M1405 875q-22-120 30-185 50 78 18 190Z" fill="#354a3c"/><rect x="1350" y="950" width="110" height="100" rx="7" fill="#363b39"/></g>
+<text x="90" y="1100" fill="#fff" opacity=".72" font-family="Arial,sans-serif" font-size="20" letter-spacing="8">ARCHITECTURAL WINDOW STUDY / 01</text>
+</svg>

@@ -6,15 +6,65 @@
   <meta name="theme-color" content="#202427">
   <meta name="description" content="Find out what to consider when a window, entry door or garage door needs attention.">
   <title>Repairs & Service | 88 Windows & Doors</title>
-  <link rel="icon" type="image/svg+xml" href="/88-windows-doors-logo.svg">
+  <link rel="icon" type="image/svg+xml" href="./88-windows-doors-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://glassivo.com">
+  <link rel="preconnect" href="https://crescentglass.ca">
   <link rel="preconnect" href="https://i.pinimg.com">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <style>
+    #site-preloader{position:fixed;z-index:99999;inset:0;display:grid;place-items:center;overflow:hidden;background:#202427;color:#fff;visibility:visible;opacity:1}
+    #site-preloader .preloader__center{display:grid;justify-items:center;gap:24px;width:min(92vw,460px);padding:30px 20px}
+    #site-preloader .preloader__logo{width:min(260px,58vw);height:auto;filter:brightness(0) invert(1)}
+    #site-preloader .preloader__frame{width:clamp(132px,17vw,210px);height:clamp(164px,23vw,265px);border:1px solid rgba(255,255,255,.55)}
+    #site-preloader .preloader__message{text-align:center;display:grid;gap:8px;text-transform:uppercase;letter-spacing:.16em}
+    #site-preloader .preloader__message span{font-size:9px;color:#aeb6bb}
+    #site-preloader .preloader__message strong{font:500 19px/1.2 Arial,sans-serif;letter-spacing:0;text-transform:none}
+    #site-preloader .preloader__message em{font-family:Georgia,serif;font-weight:400;color:#c1c6ca}
+    #site-preloader .preloader__bottom{position:absolute;bottom:28px;left:6vw;right:6vw;display:flex;justify-content:space-between;font:10px Arial,sans-serif;letter-spacing:.16em;color:#aeb6bb}
+    #site-preloader .preloader__bottom b{color:#fff;font-size:12px}
+    #site-preloader .preloader__bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:#4a5156}
+    #site-preloader .preloader__bar span{display:block;height:100%;width:0;background:#fff;animation:site-loader-progress 2.1s ease forwards}
+    #site-preloader.is-done{transform:translateY(-102%);opacity:0;visibility:hidden;transition:transform .9s ease,opacity .55s ease,visibility .9s}
+    @keyframes site-loader-progress{to{width:100%}}
+  </style>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./Heatwave.css">
+  <link rel="stylesheet" href="./ScrollExpand.css">
+  <link rel="stylesheet" href="./FocusLens.css">
+  <link rel="stylesheet" href="./estimator.css">
+  <script src="./focus-lens.js" defer></script>
+  <script src="./heatwave.js" defer></script>
+  <script src="./ScrollExpand.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./estimator.js" defer></script>
 </head>
 <body>
+  <div id="site-preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading 88 Windows and Doors">
+    <div class="preloader__center">
+      <img class="preloader__logo" src="./88-windows-doors-logo.svg" alt="88 Windows &amp; Doors">
+      <div class="preloader__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="preloader__message"><span>PREPARING YOUR VIEW</span><strong>Opening up to <em>better living.</em></strong></div>
+    </div>
+    <div class="preloader__bottom"><span>88 WINDOWS &amp; DOORS</span><b data-progress>00</b></div>
+    <div class="preloader__bar" aria-hidden="true"><span></span></div>
+  </div>
   <div id="app" data-page="repairs"></div>
+  <div id="site-boot-fallback" hidden style="position:fixed;z-index:100000;inset:auto 18px 18px;background:#f2f3f3;color:#17191b;border:1px solid #9da4a8;padding:18px 20px;font:14px/1.5 Arial,sans-serif;max-width:560px;box-shadow:0 12px 40px rgba(0,0,0,.25)">
+    <strong style="display:block;margin-bottom:5px">The website did not finish starting.</strong>
+    Open the extracted website folder in a terminal, run <code>python -m http.server 4173</code>, then visit <code>http://localhost:4173</code>. Do not open index.html by double-clicking it.
+  </div>
+  <noscript><div style="position:fixed;z-index:100001;inset:auto 18px 18px;background:#f2f3f3;color:#17191b;padding:18px;font:14px/1.5 Arial,sans-serif">JavaScript must be enabled to display this website. Please enable JavaScript and reload.</div></noscript>
+  <script>
+    window.setTimeout(function () {
+      var app = document.getElementById('app');
+      if (app && app.childElementCount === 0) {
+        var loader = document.getElementById('site-preloader');
+        if (loader) loader.classList.add('is-done');
+        var note = document.getElementById('site-boot-fallback');
+        if (note) note.hidden = false;
+      }
+    }, 7000);
+  </script>
 </body>
 </html>

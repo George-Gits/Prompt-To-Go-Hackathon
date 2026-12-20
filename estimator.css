@@ -1,0 +1,122 @@
+/* 88 Price Estimator — fully scoped under .est88 so it cannot affect the rest of the site */
+.est88, .est88 * { box-sizing: border-box; }
+
+.est88 {
+  background: #111820;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 45px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.est88 .est-container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+.est88 h2 { font-size: 30px; margin: 0 0 16px; color: #fff; font-family: Arial, sans-serif; font-weight: bold; letter-spacing: normal; line-height: 1.2; }
+.est88 h3 { font-family: Arial, sans-serif; letter-spacing: normal; color: #fff; }
+
+.est88 .est-intro { color: #aeb8c2; line-height: 1.6; font-size: 16px; margin: 0; }
+
+.est88 .est-estimator {
+  margin-top: 28px;
+  padding: 28px;
+  background: #1b252f;
+  border: 1px solid #35414c;
+  border-radius: 15px;
+}
+
+.est88 .est-tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+
+.est88 .est-tabs button {
+  flex: 1;
+  padding: 14px;
+  background: #293541;
+  color: white;
+  border: 1px solid #465360;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.est88 .est-tabs button.active { background: #c5a45b; color: #101820; font-weight: bold; }
+
+.est88 .est-panel { display: none; }
+.est88 .est-panel.active { display: block; }
+
+.est88 label { display: block; margin: 19px 0 8px; font-weight: bold; font-size: 16px; }
+
+.est88 select, .est88 input {
+  width: 100%;
+  height: auto;
+  padding: 13px;
+  background: #101820;
+  color: white;
+  border: 1px solid #465360;
+  border-radius: 7px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.est88 .est-calculate {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: #c5a45b;
+  color: #101820;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+.est88 .est-calculate:hover { background: #ddc181; }
+
+.est88 .est-result {
+  display: none;
+  margin-top: 25px;
+  padding: 22px;
+  background: #101820;
+  border: 1px solid #c5a45b;
+  border-radius: 10px;
+}
+
+.est88 .est-price { font-size: 32px; font-weight: bold; color: #c5a45b; margin: 12px 0; }
+
+.est88 .est-result p { color: #c4cdd5; line-height: 1.7; font-size: 16px; }
+
+.est88 .est-preview { margin-top: 25px; }
+.est88 .est-preview h3 { margin-bottom: 8px; }
+
+.est88 .est-preview img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #465360;
+  background: #293541;
+}
+
+.est88 .est-preview-caption { color: #aeb8c2; font-size: 14px; margin-top: 9px; }
+
+.est88 .est-contact {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 18px;
+  background: #c5a45b;
+  color: #101820;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.est88 .est-note { color: #9eabb6; font-size: 13px; line-height: 1.5; margin-top: 18px; }
+
+@media (max-width: 600px) {
+  .est88 { padding: 30px 10px; }
+  .est88 .est-estimator { padding: 18px; }
+  .est88 .est-preview img { height: 220px; }
+}

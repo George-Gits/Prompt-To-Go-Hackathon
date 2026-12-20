@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#aebbc0"/><stop offset="1" stop-color="#59686c"/></linearGradient>
+ <linearGradient id="facade" x2="1" y2="1"><stop stop-color="#c0c0b7"/><stop offset=".6" stop-color="#777f80"/><stop offset="1" stop-color="#414a4e"/></linearGradient>
+ <linearGradient id="door" x2="0" y2="1"><stop stop-color="#41494d"/><stop offset=".55" stop-color="#171e22"/><stop offset="1" stop-color="#090e12"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="26"/></filter>
+ <pattern id="panel-lines" width="1000" height="162" patternUnits="userSpaceOnUse"><rect width="1000" height="162" fill="url(#door)"/><path d="M0 5h1000M0 156h1000" stroke="#aeb8ba" stroke-opacity=".22" stroke-width="4"/><path d="M0 12h1000M0 149h1000" stroke="#05090b" stroke-opacity=".8" stroke-width="5"/></pattern>
+</defs>
+<rect width="1600" height="1200" fill="url(#sky)"/>
+<path d="M0 260 500 145 1110 180 1600 290v640L0 1000Z" fill="#59676b" opacity=".25"/>
+<path d="M0 300h1600v700L0 1120Z" fill="url(#facade)"/>
+<path d="M0 1000 1600 900v300H0Z" fill="#252e31"/>
+<path d="M240 270h1120v760H240Z" fill="#232c30"/>
+<path d="M274 300h1052v730H274Z" fill="#0b1114"/>
+<rect x="300" y="330" width="1000" height="650" fill="url(#door)" stroke="#0b1013" stroke-width="14"/>
+<rect x="300" y="330" width="1000" height="650" fill="url(#panel-lines)"/>
+<g stroke="#090e11" stroke-width="7"><path d="M300 492h1000M300 654h1000M300 816h1000"/></g>
+<g stroke="#889397" stroke-opacity=".35" stroke-width="3"><path d="M312 346h976M312 508h976M312 670h976M312 832h976"/></g>
+<g><rect x="1010" y="365" width="62" height="82" rx="4" fill="#11191d" stroke="#a2aaab" stroke-width="6"/><rect x="1088" y="365" width="62" height="82" rx="4" fill="#11191d" stroke="#a2aaab" stroke-width="6"/><rect x="1166" y="365" width="62" height="82" rx="4" fill="#11191d" stroke="#a2aaab" stroke-width="6"/><rect x="1018" y="373" width="46" height="66" fill="#91a3a5" opacity=".7"/><rect x="1096" y="373" width="46" height="66" fill="#91a3a5" opacity=".7"/><rect x="1174" y="373" width="46" height="66" fill="#91a3a5" opacity=".7"/></g>
+<path d="M270 292h1060M250 1038h1100" stroke="#d2d7d5" stroke-opacity=".55" stroke-width="5"/>
+<path d="M210 300v650M1390 300v650" stroke="#12191d" stroke-width="18"/>
+<path d="M230 320v610M1370 320v610" stroke="#aeb7b9" stroke-opacity=".32" stroke-width="4"/>
+<ellipse cx="800" cy="1070" rx="620" ry="84" fill="#0c1113" opacity=".5" filter="url(#shadow)"/>
+<path d="M0 1140 1600 1040v160H0Z" fill="#444e50"/>
+<text x="90" y="1100" fill="#fff" opacity=".72" font-family="Arial,sans-serif" font-size="20" letter-spacing="8">SECTIONAL DOOR STUDY / 03</text>
+</svg>

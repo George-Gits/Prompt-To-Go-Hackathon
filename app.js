@@ -58,11 +58,11 @@
     return `<header class="site-header" id="top">
       <a class="skip-link" href="#main">Skip to content</a>
       ${brand('brand--header')}
-      <nav class="desktop-nav" aria-label="Main navigation">${navItems.map(([label, href]) => `<a href="${href}" ${href === path ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+      <nav class="desktop-nav" aria-label="Main navigation">${navItems.map(([label, href]) => `<a href="${href}" ${(href === './' ? path === '/' || path === '/index.html' : href === '.' + path) ? 'aria-current="page"' : ''}>${label}</a>`).join('')}<div class="desktop-menu-rating" role="note" aria-label="Sample five-star review animation, demonstration only"><span class="desktop-menu-rating__stars" aria-hidden="true">★★★★★</span><span class="desktop-menu-rating__label">SAMPLE</span></div></nav>
       <a class="header-cta" href="./contact.html">Get a quote <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </header>
-    <div class="mobile-menu" aria-hidden="true"><div class="mobile-menu__top">${brand()}<button class="menu-close" type="button" aria-label="Close menu">×</button></div><nav>${navItems.map(([label, href], i) => `<a href="${href}"><span>0${i + 1}</span>${label}<b>↗</b></a>`).join('')}</nav><a class="mobile-menu__phone" href="tel:${PHONE_LINK}">${PHONE} <span>↗</span></a></div>`;
+    <div class="mobile-menu" aria-hidden="true"><div class="mobile-menu__top">${brand()}<button class="menu-close" type="button" aria-label="Close menu">×</button></div><nav>${navItems.map(([label, href], i) => `<a href="${href}"><span>0${i + 1}</span>${label}<b>↗</b></a>`).join('')}</nav><section class="menu-rating-demo" aria-label="Sample five-star customer feedback animation. Demonstration only."><div class="menu-rating-demo__meta"><span>CUSTOMER FEEDBACK</span><b>DEMO ONLY</b></div><div class="menu-rating-demo__rating" aria-label="Five decorative sample stars"><span class="menu-rating-demo__rating-stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span><b>5-STAR SAMPLE DISPLAY</b></div><div class="menu-rating-demo__window"><div class="menu-rating-demo__track"><div class="menu-rating-demo__group"><span class="menu-rating-demo__stars" aria-hidden="true">★★★★★</span><span>SAMPLE CUSTOMER REVIEW</span><i>✳</i><span>PREVIEW ANIMATION</span><i>✳</i><span class="menu-rating-demo__stars" aria-hidden="true">★★★★★</span><span>DEMO CONTENT</span><i>✳</i></div><div class="menu-rating-demo__group" aria-hidden="true"><span class="menu-rating-demo__stars">★★★★★</span><span>SAMPLE CUSTOMER REVIEW</span><i>✳</i><span>PREVIEW ANIMATION</span><i>✳</i><span class="menu-rating-demo__stars">★★★★★</span><span>DEMO CONTENT</span><i>✳</i></div></div></div><p class="menu-rating-demo__note">Sample animation only — replace with verified customer feedback before publishing.</p></section><a class="mobile-menu__phone" href="tel:${PHONE_LINK}">${PHONE} <span>↗</span></a></div>`;
   }
   function footer() {
     return `<footer class="site-footer">
@@ -75,10 +75,23 @@
     </footer>`;
   }
   function shell(content) {
-    return `<div class="scroll-progress"><span></span></div><div class="page-transition" aria-hidden="true"></div>${header()}<main id="main">${content}</main>${footer()}<a class="back-to-top" href="#top" aria-label="Back to top">↑</a>`;
+    return `<div class="heatwave-background" data-heatwave data-colors="#eab308,#000000,#94a3b8,#d6f2ef,#94a3b8" data-source="bottom" data-tilt="8" data-spacing="1" data-spread="1" data-heat="1" data-speed="1" data-fill="0.6" data-haze="0.23" data-shimmer="0.13" data-grain="0.08" data-fade="0.18" data-opacity="1" aria-hidden="true"><canvas class="heatwave-canvas"></canvas></div><div class="scroll-progress"><span></span></div><div class="page-transition" aria-hidden="true"></div>${header()}<main id="main">${content}</main>${footer()}<a class="back-to-top" href="#top" aria-label="Back to top">↑</a>`;
   }
   function eyebrow(text, number = '') { return `<div class="eyebrow">${number ? `<span>${number}</span>` : ''}<span>${text}</span></div>`; }
   function image(src, alt, cls = '', loading = 'lazy') { return `<img class="${cls}" src="${src}" alt="${alt}" loading="${loading}" decoding="async">`; }
+  function focusLensCard(src, alt, eyebrowText, title, description) {
+    return `<article class="focus-lens-card reveal">
+      <div class="focus-lens-card__media">
+        <button class="focus-lens" type="button" data-focus-lens data-zoom="2.4" data-diameter="150" data-refraction="0.8" data-dispersion="0.42" data-softness="0.18" aria-label="${alt}. Move the pointer to magnify; click to pin the lens." aria-pressed="false" data-visible="false">
+          <img class="focus-lens__photo" src="${src}" alt="${alt}" loading="lazy" decoding="async" draggable="false">
+          <span class="focus-lens__glass" aria-hidden="true"><canvas class="focus-lens__canvas" hidden></canvas></span>
+          <span class="focus-lens__badge" aria-hidden="true"><svg class="focus-lens__badge-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-pinned="false"><g class="focus-lens__icon-search"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></g><g class="focus-lens__icon-pin"><path d="M7 4h10M9 4v6l-4 5h14l-4-5V4m-3 11v6"/></g></svg><span>2.4×</span><span class="focus-lens__mode">LOADING</span></span>
+        </button>
+      </div>
+      <div class="focus-lens-card__meta"><span>${eyebrowText}</span><span>DETAIL STUDY</span></div>
+      <h3>${title}</h3><p>${description}</p>
+    </article>`;
+  }
   function arrowLink(label, href, dark = false) { return `<a class="text-link ${dark ? 'text-link--light' : ''}" href="${href}">${label}<span aria-hidden="true">↗</span></a>`; }
   function serviceCard({num, title, desc, href, img, alt}) {
     return `<article class="service-card reveal"><a class="service-card__image" href="${href}">${image(img, alt)}<span class="image-arrow">↗</span></a><div class="service-card__body"><span class="card-number">${num}</span><div><h3><a href="${href}">${title}</a></h3><p>${desc}</p>${arrowLink('Explore service', href)}</div></div></article>`;
@@ -94,11 +107,24 @@
   }
 
   function home() {
-    return `<section class="hero hero--home">
-      <div class="hero-photo" style="--hero-image:url('${IMAGES.hero}')"></div><div class="hero-scrim"></div>
-      <div class="hero-topline"><span>88 WINDOWS & DOORS</span><span>Windows · Entry doors · Garage doors</span></div>
-      <div class="hero-content"><p class="hero-kicker reveal">A better view starts here.</p><h1 class="hero-title"><span>Open up to</span><span><em>better</em> living.</span></h1><p class="hero-description reveal">Considered windows and doors for the places you call home. Explore options, find your fit, and plan your next project with 88.</p><div class="hero-actions reveal"><a class="button button--light" href="./contact.html">Start a project <span>↗</span></a><a class="hero-secondary" href="./services.html">Explore what we do <span>↓</span></a></div></div>
-      <div class="hero-bottom"><span>01 / A fresh perspective</span><span>Scroll to discover <b>↓</b></span></div><div class="hero-frame-mark" aria-hidden="true"><span></span><span></span></div>
+    return `<section class="scroll-expand scroll-expand--home" data-scroll-expand data-start-width="62" data-start-height="62" data-start-radius="24" data-end-radius="0" data-media-zoom="1.35" data-scroll-distance="1.2" data-hold-distance="0.35" data-smoothing="0.1" data-overlay-scrim="0.54" aria-label="88 Windows and Doors introduction">
+      <div class="scroll-expand__track">
+        <div class="scroll-expand__stage">
+          <div class="scroll-expand__frame">
+            <img class="scroll-expand__media" src="https://crescentglass.ca/wp-content/uploads/2026/04/male-window-installer-in-gray-overalls-is-adjusting-a-window-frame-with-a-level-tool-ensuring-proper-alignment-and-fit-showcasing-craftsmanship-in-a-bright-interior-space-free-photo.jpg" alt="Window installer carefully checking the alignment of a window frame with a level" fetchpriority="high" decoding="async">
+            <div class="scroll-expand__scrim"></div>
+            <div class="scroll-expand__overlay">
+              <div class="eyebrow">88 WINDOWS &amp; DOORS / BUILT AROUND THE DETAILS</div>
+              <h2>Open up to<br><em>better living.</em></h2>
+              <p>Considered windows, entry doors and garage doors — with careful attention from the first measure to the final fit.</p>
+              <a class="button button--gold" href="./contact.html">Start a project <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <h1 class="scroll-expand__title">Craftsmanship in every<br><em>opening.</em></h1>
+          <div class="scroll-expand__topline"><span>88 WINDOWS &amp; DOORS</span><span>WINDOWS · ENTRY DOORS · GARAGE DOORS</span></div>
+          <div class="scroll-expand__hint">SCROLL TO OPEN THE VIEW <b aria-hidden="true">↓</b></div>
+        </div>
+      </div>
     </section>
     <section class="intro-section section"><div class="intro-side reveal">${eyebrow('The 88 approach', '01')}<span class="vertical-note">DESIGNED AROUND YOUR OPENING</span></div><div class="intro-copy reveal"><h2>Every opening shapes the way a home <em>feels.</em></h2><p>Natural light. A quieter room. A welcoming entrance. The right window or door does more than complete a facade — it changes how you experience the space every day.</p>${arrowLink('Get to know 88', './about.html')}</div><div class="intro-mark" aria-hidden="true">88</div></section>
     <section class="services-section section section--dark"><div class="section-heading section-heading--split reveal">${eyebrow('What we work with', '02')}<div><h2>Made for the way<br>you <em>live.</em></h2><p>Explore the details, styles and practical options that make an opening feel right.</p></div></div>
@@ -107,6 +133,7 @@
     <section class="manifesto-section"><div class="manifesto-image reveal">${image(IMAGES.warmHome,'Contemporary home with large dark-framed windows','parallax-image')}</div><div class="manifesto-copy reveal">${eyebrow('The details matter', '03')}<h2>Good design.<br><em>Solid choices.</em></h2><p>From the first conversation to the finishing details, a window or door project is a series of decisions. We make space for those decisions, so you can choose with confidence.</p>${arrowLink('See our services', './services.html', true)}</div></section>
     <section class="process-section section"><div class="section-heading reveal">${eyebrow('A clear way forward', '04')}<h2>From first thought<br>to <em>finished detail.</em></h2></div><div class="process-grid">${[['01','Talk it through','Share what you’re looking to change, what matters to you and the space you’re working with.'],['02','Explore the options','Compare styles, configurations and practical considerations before making a decision.'],['03','Plan the next step','Discuss measuring, product selection and installation details for your project.']].map(x=>`<article class="process-card reveal"><span>${x[0]}</span><div class="process-line"></div><h3>${x[1]}</h3><p>${x[2]}</p></article>`).join('')}</div></section>
     <section class="gallery-tease section section--mist"><div class="gallery-heading reveal">${eyebrow('Materials & atmosphere', '05')}<h2>Find the look<br>that feels <em>like home.</em></h2><p>Explore a few architectural directions for windows, entry doors and garage doors. Images are illustrative inspiration, not a record of 88 project installations.</p></div><div class="gallery-grid"><a class="gallery-item gallery-item--large reveal" href="./windows.html">${image(IMAGES.warmHome,'Expansive glazing on a contemporary home')}<span>01 / Windows</span></a><a class="gallery-item reveal" href="./doors.html">${image(IMAGES.entryAlt,'Modern dark front door in a stone entrance')}<span>02 / Entry doors</span></a><a class="gallery-item reveal" href="./garage-doors.html">${image(IMAGES.garage,'Modern black garage door')}<span>03 / Garage doors</span></a></div>${arrowLink('Explore inspiration', './projects.html')}</section>
+    <section class="focus-lens-home section section--dark"><div class="focus-lens-home__copy reveal">${eyebrow('Interactive detail viewer / WebGL2','06')}<h2>Notice the<br><em>difference.</em></h2><p>Explore a window composition up close. Move your pointer across the image, click to pin the magnifier, or use the arrow keys to inspect the frame and glazing.</p>${arrowLink('Explore all details','./projects.html',true)}</div><div class="focus-lens-home__viewer">${focusLensCard('./assets/focus-lens/window-detail.svg','Architectural study of a dark aluminium window frame with glass, mullions and landscape reflections','WINDOW DETAIL','Frame and glazing','A closer look at a dark frame, glass and reflected landscape.')}</div></section>
     <section class="service-strip"><div class="service-strip__track"><span>WINDOWS</span><i>✳</i><span>ENTRY DOORS</span><i>✳</i><span>GARAGE DOORS</span><i>✳</i><span>INSTALLATION</span><i>✳</i><span>WINDOWS</span><i>✳</i><span>ENTRY DOORS</span><i>✳</i></div></section>
     ${quoteBand('Let’s make your next opening a good one.')}
     ${faq([['Can I explore styles before requesting a quote?','Absolutely. Start with the Windows, Entry Doors and Garage Doors sections to explore general styles and considerations. Product availability and exact configurations should be confirmed with the 88 team.'],['Do you work on residential projects?','The website is designed around residential windows, entry doors and garage doors. Contact the team to discuss the type and location of your project.'],['Where can I speak with someone?','Call 88 Windows & Doors at '+PHONE+' or use the contact page to prepare your project details.']])}`;
@@ -139,13 +166,50 @@
   }
   function garage() {
     return `${detailHero('Garage doors / 01','A better finish<br>from the outside.','A garage door is a major part of the facade. Choose a look that complements the home and a setup that suits how you use the space.',IMAGES.garage,'Contemporary dark sectional garage door on a modern home')}
-      <section class="section"><div class="section-heading section-heading--split reveal">${eyebrow('Garage door options','02')}<div><h2>Part of the home.<br><em>Not an afterthought.</em></h2><p>Panel design, colour, windows, insulation and opener choices all shape the finished result.</p></div></div><div class="garage-points">${[['Panel style','Explore contemporary and traditional panel profiles that suit the architecture.'],['Window options','Add daylight and visual detail with available garage door window configurations.'],['Insulation','Ask about insulated door options and the performance details for the specific model.'],['Openers & hardware','Consider access, operation, remote controls and the hardware needed for everyday use.']].map((x,i)=>`<article class="garage-point reveal"><span>0${i+1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div><b>↗</b></article>`).join('')}</div></section>
-      <section class="garage-wide"><div class="garage-wide__image">${image(IMAGES.garage,'Black sectional garage door across a contemporary house')}</div><div class="garage-wide__caption"><span>FORM / FUNCTION / FINISH</span><span>GARAGE DOORS — 88</span></div></section>
+      <section class="garage-animation-section section section--dark" aria-labelledby="garage-motion-title">
+        <div class="garage-motion-layout">
+          <div class="garage-motion-copy reveal">
+            ${eyebrow('See how it works','02')}
+            <h2 id="garage-motion-title">A smooth lift.<br><em>Section by section.</em></h2>
+            <p>Watch a sectional overhead door rise in distinct stop-frame stages, bend into the overhead track, then slide back to clear the opening.</p>
+            <div class="garage-motion-controls">
+              <button class="button button--light" type="button" data-garage-play>Play opening sequence <span aria-hidden="true">↗</span></button>
+              <button class="garage-motion-reset" type="button" data-garage-reset>Reset door</button>
+            </div>
+            <p class="garage-motion-status" data-garage-status role="status" aria-live="polite">Door closed — ready for the opening sequence.</p>
+          </div>
+          <div class="garage-motion-demo reveal" data-garage-scene data-frame="0" aria-label="Interactive demonstration of a sectional garage door opening">
+            <div class="garage-motion-demo__topline"><span>SECTIONAL OVERHEAD DOOR</span><span data-garage-frame-label>FRAME 01 / 06</span></div>
+            <div class="garage-motion-stage">
+              <div class="garage-motion-wall" aria-hidden="true"></div>
+              <div class="garage-motion-overhead-track" aria-hidden="true"><i></i><i></i></div>
+              <div class="garage-motion-opening">
+                <div class="garage-motion-interior" aria-hidden="true"><span>DAYLIGHT</span><i></i><i></i><i></i></div>
+                <div class="garage-motion-door" aria-hidden="true">
+                  ${[0,1,2,3].map(i=>`<div class="garage-motion-panel" data-panel="${i}" style="--panel-index:${i}"><span class="garage-motion-panel__face"><i></i><i></i><i></i></span><b>88</b></div>`).join('')}
+                </div>
+              </div>
+              <div class="garage-motion-side-track garage-motion-side-track--left" aria-hidden="true"></div>
+              <div class="garage-motion-side-track garage-motion-side-track--right" aria-hidden="true"></div>
+              <div class="garage-motion-floor" aria-hidden="true"></div>
+              <div class="garage-motion-marker garage-motion-marker--left" aria-hidden="true">LIFT</div>
+              <div class="garage-motion-marker garage-motion-marker--right" aria-hidden="true">SLIDE</div>
+            </div>
+            <div class="garage-motion-timeline" aria-label="Stop-frame controls">
+              ${['Closed','Lift','Bend','Rise','Fold','Open'].map((label,i)=>`<button type="button" data-garage-jump="${i}" class="${i===0?'is-active':''}" aria-pressed="${i===0?'true':'false'}" aria-label="Show stop frame ${i+1}: ${label}"><span>0${i+1}</span><b>${label}</b></button>`).join('')}
+            </div>
+            <p class="garage-motion-caption">STOP-FRAME SEQUENCE / PANEL LIFT → TRACK BEND → OVERHEAD SLIDE</p>
+          </div>
+        </div>
+      </section>
+      <section class="section"><div class="section-heading section-heading--split reveal">${eyebrow('Garage door options','03')}<div><h2>Part of the home.<br><em>Not an afterthought.</em></h2><p>Panel design, colour, windows, insulation and opener choices all shape the finished result.</p></div></div><div class="garage-points">${[['Panel style','Explore contemporary and traditional panel profiles that suit the architecture.'],['Window options','Add daylight and visual detail with available garage door window configurations.'],['Insulation','Ask about insulated door options and the performance details for the specific model.'],['Openers & hardware','Consider access, operation, remote controls and the hardware needed for everyday use.']].map((x,i)=>`<article class="garage-point reveal"><span>0${i+1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div><b>↗</b></article>`).join('')}</div></section>
+      <section class="garage-wide"><div class="garage-wide__image reveal">${image(IMAGES.garage,'Black sectional garage door across a contemporary house')}</div><div class="garage-wide__caption"><span>FORM / FUNCTION / FINISH</span><span>GARAGE DOORS — 88</span></div></section>
       ${faq([['Can a garage door be made to fit a specific opening?','Custom sizing may be possible depending on the product and manufacturer. The opening should be measured and checked before a specification is confirmed.'],['Are insulated garage doors available?','Insulated options exist across many garage door ranges. Ask the 88 team to confirm the available construction and performance details.'],['Can I add windows to a garage door?','Some models offer window inserts and decorative options. Availability depends on the selected door design.']])}${quoteBand('Upgrade the opening that takes up the most space.')}`;
   }
   function projects() {
     return `<section class="page-hero page-hero--simple"><div class="page-hero__content">${eyebrow('Inspiration / 01')}<h1>See the home<br>in a <em>new light.</em></h1><p>Explore architectural inspiration for window, entry door and garage door choices.</p></div><div class="page-hero__side-note">A VISUAL GUIDE<br>TO THE DETAILS</div></section>
-      <section class="section inspiration-page"><div class="inspiration-note reveal"><span>01 — IMPORTANT NOTE</span><p>The photographs on this page are illustrative reference imagery from external sources. They are not represented as completed 88 Windows & Doors customer projects.</p></div><div class="inspiration-grid"><figure class="inspiration-card inspiration-card--wide reveal">${image(IMAGES.warmHome,'Modern home exterior with large black-framed glass windows')}<figcaption><span>01 / Architectural glazing</span><b>More light, a wider view</b></figcaption></figure><figure class="inspiration-card reveal">${image(IMAGES.entry,'Modern black entrance door with sidelights')}<figcaption><span>02 / Entry design</span><b>A confident welcome</b></figcaption></figure><figure class="inspiration-card reveal">${image(IMAGES.garage,'Contemporary dark garage door')}<figcaption><span>03 / Garage facade</span><b>A seamless exterior</b></figcaption></figure><figure class="inspiration-card inspiration-card--wide reveal">${image(IMAGES.hero,'Modern residence with expansive windows')}<figcaption><span>04 / Window walls</span><b>Bring the outside in</b></figcaption></figure></div></section>${quoteBand('Found a direction you like? Let’s discuss it.')}`;
+      <section class="section inspiration-page"><div class="inspiration-note reveal"><span>01 — IMPORTANT NOTE</span><p>The photographs on this page are illustrative reference imagery from external sources. They are not represented as completed 88 Windows & Doors customer projects.</p></div><div class="inspiration-grid"><figure class="inspiration-card inspiration-card--wide reveal">${image(IMAGES.warmHome,'Modern home exterior with large black-framed glass windows')}<figcaption><span>01 / Architectural glazing</span><b>More light, a wider view</b></figcaption></figure><figure class="inspiration-card reveal">${image(IMAGES.entry,'Modern black entrance door with sidelights')}<figcaption><span>02 / Entry design</span><b>A confident welcome</b></figcaption></figure><figure class="inspiration-card reveal">${image(IMAGES.garage,'Contemporary dark garage door')}<figcaption><span>03 / Garage facade</span><b>A seamless exterior</b></figcaption></figure><figure class="inspiration-card inspiration-card--wide reveal">${image(IMAGES.hero,'Modern residence with expansive windows')}<figcaption><span>04 / Window walls</span><b>Bring the outside in</b></figcaption></figure></div></section>
+      <section class="focus-lens-section section" aria-labelledby="focus-lens-title"><div class="focus-lens-section__heading"><div>${eyebrow('Interactive detail viewer / WebGL2','02')}<p>Move your pointer over each image to magnify its details. Click to pin the glass in place, then use the arrow keys to inspect another area.</p></div><h2 id="focus-lens-title">Look a little <em>closer.</em></h2></div><div class="focus-lens-grid">${focusLensCard('./assets/focus-lens/window-detail.svg','Architectural study of a dark aluminium window frame with glass, mullions and landscape reflections','01 / Windows','Frame and glazing','Explore the proportions, frame depth and reflections of a contemporary window composition.')}${focusLensCard('./assets/focus-lens/entry-detail.svg','Architectural study of a dark entry door, sidelight glass and metal handle','02 / Entry doors','A closer entrance','Inspect the door slab, sidelight, hardware and surrounding architectural finish.')}${focusLensCard('./assets/focus-lens/garage-detail.svg','Architectural study of a charcoal sectional garage door with horizontal panels and vision windows','03 / Garage doors','Panel by panel','Magnify the horizontal sections, top windows and dark metal finish of a sectional door.')}</div><div class="focus-lens-instructions"><span>Hover / move to explore</span><span>Click to pin or release</span><span>Arrow keys to reposition</span><span>Esc to release</span></div></section>${quoteBand('Found a direction you like? Let’s discuss it.')}`;
   }
   function installation() {
     return `${detailHero('Installation / 01','Fit is everything.','A strong result starts with careful planning and attention to the details around the opening.',IMAGES.install,'Window installer checking a frame with a spirit level')}
@@ -166,36 +230,95 @@
   const pageTitle = ({home:'88 Windows & Doors | Windows, Entry Doors & Garage Doors',about:'About 88 | 88 Windows & Doors',services:'Services | 88 Windows & Doors',windows:'Windows | 88 Windows & Doors',doors:'Entry Doors | 88 Windows & Doors',garage:'Garage Doors | 88 Windows & Doors',projects:'Inspiration | 88 Windows & Doors',installation:'Installation | 88 Windows & Doors',repairs:'Repairs & Service | 88 Windows & Doors',contact:'Contact | 88 Windows & Doors'})[page];
   document.title = pageTitle;
   document.body.classList.add('is-loading');
-  app.innerHTML = `<div class="preloader" aria-hidden="true"><div class="preloader__logo">${brand()}</div><div class="preloader__frame"><i></i><i></i><i></i><i></i></div><div class="preloader__bottom"><span>88 WINDOWS & DOORS</span><b data-progress>00</b></div><div class="preloader__bar"><span></span></div></div>${shell(content)}`;
+  app.innerHTML = shell(content);
 
-  // Branded intro: a window-frame outline draws in before the page reveals.
-  const loader = document.querySelector('.preloader');
-  const progress = document.querySelector('[data-progress]');
+  // Supplied liquid-glass structure: visual layers are added inside each action
+  // control without changing the label, destination, accessibility, or handlers.
+  const liquidGlassSelector = '.button,.header-cta,.menu-toggle,.menu-close,.round-cta,.back-to-top,.est88 button,.garage-motion-reset,.garage-motion-timeline button';
+  const liquidGlassLayers = '<span class="glass-filter" aria-hidden="true"></span><span class="glass-overlay" aria-hidden="true"></span><span class="glass-specular" aria-hidden="true"></span>';
+  const decorateLiquidGlass = root => {
+    root.querySelectorAll(liquidGlassSelector).forEach(control => {
+      control.classList.add('liquid-glass-control');
+      if (!control.querySelector(':scope > .glass-filter')) control.insertAdjacentHTML('afterbegin', liquidGlassLayers);
+    });
+  };
+  decorateLiquidGlass(app);
+  app.insertAdjacentHTML('beforeend', '<svg class="liquid-glass-svg" aria-hidden="true" focusable="false"><filter id="lg-dist" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise"/><feGaussianBlur in="noise" stdDeviation="2" result="blurred"/><feDisplacementMap in="SourceGraphic" in2="blurred" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
+
+  // Mount the WebGL visual effects after the page markup exists.
+  window.Heatwave?.mountAll(app);
+  window.ScrollExpand?.mountAll(app);
+  // Mount the reusable FocusLens component after this static page has been rendered.
+  window.FocusLens?.mountAll(app);
+
+  // Reliable branded intro. The loader is static HTML, so it appears before
+  // app.js runs and never gets skipped on repeat visits in the same tab.
+  const loader = document.getElementById('site-preloader');
+  const progress = loader?.querySelector('[data-progress]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const runIntro = () => {
-    let introAlreadySeen = false;
-    try { introAlreadySeen = sessionStorage.getItem('88-intro-seen') === '1'; } catch (_) {}
-    if (introAlreadySeen || reduceMotion) {
-      loader?.classList.add('is-done');
+    if (!loader) {
       document.body.classList.remove('is-loading');
       document.body.classList.add('page-ready');
       return;
     }
-    const start = performance.now();
-    const duration = 1250;
+
+    const startedAt = performance.now();
+    const minimumVisibleMs = reduceMotion ? 850 : 1750;
+    const maxAssetWaitMs = 1350;
+    let assetReady = false;
+    const hero = document.querySelector('.scroll-expand__media, .hero-photo');
+    const imageReady = new Promise(resolve => {
+      if (!hero) { resolve(); return; }
+      const settle = () => resolve();
+      if (hero.tagName === 'IMG') {
+        if (hero.complete) { settle(); return; }
+        hero.addEventListener('load', settle, { once: true });
+        hero.addEventListener('error', settle, { once: true }); // external failures must never trap the loader
+        return;
+      }
+      const background = getComputedStyle(hero).backgroundImage;
+      const match = background.match(/url\(["']?(.*?)["']?\)/);
+      if (!match || !match[1]) { settle(); return; }
+      const image = new Image();
+      image.onload = settle;
+      image.onerror = settle;
+      image.src = match[1];
+      if (image.complete) settle();
+    });
+    const fontsReady = document.fonts?.ready ? Promise.resolve(document.fonts.ready).catch(() => {}) : Promise.resolve();
+    const assetWait = Promise.race([
+      Promise.all([imageReady, fontsReady]),
+      new Promise(resolve => window.setTimeout(resolve, maxAssetWaitMs))
+    ]).then(() => { assetReady = true; });
+
     const tick = (now) => {
-      const value = Math.min(100, Math.round((now - start) / duration * 100));
-      if (progress) progress.textContent = String(value).padStart(2, '0');
-      if (value < 100) requestAnimationFrame(tick);
+      const elapsed = now - startedAt;
+      const target = assetReady ? 100 : Math.min(92, Math.round(elapsed / minimumVisibleMs * 92));
+      if (progress) progress.textContent = String(target).padStart(2, '0');
+      if (elapsed < minimumVisibleMs || !assetReady) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    const finish = () => {
-      loader?.classList.add('is-done');
-      document.body.classList.remove('is-loading');
-      document.body.classList.add('page-ready');
-      try { sessionStorage.setItem('88-intro-seen', '1'); } catch (_) {}
-    };
-    window.setTimeout(finish, 1650);
+
+    Promise.all([assetWait, new Promise(resolve => window.setTimeout(resolve, minimumVisibleMs))]).then(() => {
+      if (progress) progress.textContent = '100';
+      window.setTimeout(() => {
+        loader.classList.add('is-done');
+        loader.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('is-loading');
+        document.body.classList.add('page-ready');
+      }, reduceMotion ? 0 : 180);
+    });
+
+    // Fail-open guard: a script interruption must never leave the screen stuck.
+    window.setTimeout(() => {
+      if (!loader.classList.contains('is-done')) {
+        loader.classList.add('is-done');
+        loader.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('is-loading');
+        document.body.classList.add('page-ready');
+      }
+    }, 5200);
   };
   runIntro();
 
@@ -214,14 +337,95 @@
   menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // Reveal-on-scroll and image movement use native browser APIs.
+  // Reveal-on-view: authored content blocks plus individual headings, copy and media.
+  // Nested items inside an existing .reveal block inherit that block's single reveal.
+  const autoRevealSelector = 'main h1, main h2, main h3, main h4, main p, main figure, main article, main li, main img, main a, main button, main label, main input, main select, main textarea, main details, main summary, footer .footer-brand, footer .footer-column, footer .footer-bottom';
+  document.querySelectorAll(autoRevealSelector).forEach(node => {
+    if (node.closest('.reveal') || node.closest('.hero') || node.closest('.scroll-expand') || node.matches('.hero-title span')) return;
+    node.classList.add('reveal', 'reveal--auto');
+  });
   const revealNodes = document.querySelectorAll('.reveal');
+  const revealGroups = new Map();
+  revealNodes.forEach(node => {
+    const parent = node.parentElement;
+    if (!parent) return;
+    if (!revealGroups.has(parent)) revealGroups.set(parent, []);
+    revealGroups.get(parent).push(node);
+  });
+  revealGroups.forEach(group => group.forEach((node, index) => {
+    node.style.setProperty('--reveal-delay', `${Math.min(index * 75, 300)}ms`);
+  }));
   if ('IntersectionObserver' in window && !reduceMotion) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-    }), {threshold:.12, rootMargin:'0px 0px -45px 0px'});
+    }), {threshold:.10, rootMargin:'0px 0px -38px 0px'});
     revealNodes.forEach(node => observer.observe(node));
   } else revealNodes.forEach(node => node.classList.add('is-visible'));
+
+  // Stop-frame garage door demonstration. Each frame pauses briefly before the next panel moves.
+  const garageScene = document.querySelector('[data-garage-scene]');
+  if (garageScene) {
+    const playButton = document.querySelector('[data-garage-play]');
+    const resetButton = document.querySelector('[data-garage-reset]');
+    const status = document.querySelector('[data-garage-status]');
+    const frameLabel = garageScene.querySelector('[data-garage-frame-label]');
+    const frameButtons = [...garageScene.querySelectorAll('[data-garage-jump]')];
+    const frameMessages = [
+      'Door closed — ready for the opening sequence.',
+      'Stop 02 — the top section starts lifting.',
+      'Stop 03 — the leading section approaches the curved track.',
+      'Stop 04 — the next panels rise in sequence.',
+      'Stop 05 — the panels fold into the overhead path.',
+      'Door open — the panels are parked overhead.'
+    ];
+    let garageTimers = [];
+    let garageRunId = 0;
+    let garageAutoPlayed = false;
+    let garageAutoTimer = null;
+    const clearGarageTimers = () => { garageTimers.forEach(timer => window.clearTimeout(timer)); garageTimers = []; };
+    const clearGarageAutoTimer = () => { if (garageAutoTimer !== null) { window.clearTimeout(garageAutoTimer); garageAutoTimer = null; } };
+    const setGarageFrame = frame => {
+      const safeFrame = Math.max(0, Math.min(5, Number(frame) || 0));
+      garageScene.dataset.frame = String(safeFrame);
+      if (frameLabel) frameLabel.textContent = `FRAME ${String(safeFrame + 1).padStart(2, '0')} / 06`;
+      if (status) status.textContent = frameMessages[safeFrame];
+      frameButtons.forEach((button, index) => {
+        button.classList.toggle('is-active', index === safeFrame);
+        button.classList.toggle('is-complete', index < safeFrame);
+        button.setAttribute('aria-pressed', String(index === safeFrame));
+      });
+      if (playButton) playButton.innerHTML = liquidGlassLayers + (safeFrame === 5 ? 'Replay opening <span aria-hidden="true">↻</span>' : safeFrame === 0 ? 'Play opening sequence <span aria-hidden="true">↗</span>' : 'Replay sequence <span aria-hidden="true">↻</span>');
+    };
+    const playGarageSequence = (manual = false) => {
+      if (manual) { garageAutoPlayed = true; clearGarageAutoTimer(); }
+      clearGarageTimers();
+      const thisRun = ++garageRunId;
+      setGarageFrame(0);
+      if (reduceMotion) { setGarageFrame(5); return; }
+      [1,2,3,4,5].forEach((frame, index) => {
+        garageTimers.push(window.setTimeout(() => {
+          if (thisRun === garageRunId) setGarageFrame(frame);
+        }, 480 * (index + 1)));
+      });
+    };
+    playButton?.addEventListener('click', () => playGarageSequence(true));
+    resetButton?.addEventListener('click', () => {
+      clearGarageAutoTimer(); clearGarageTimers(); garageRunId++; garageAutoPlayed = true; setGarageFrame(0);
+    });
+    frameButtons.forEach(button => button.addEventListener('click', () => {
+      clearGarageAutoTimer(); clearGarageTimers(); garageRunId++; garageAutoPlayed = true; setGarageFrame(Number(button.dataset.garageJump));
+    }));
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const garageObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting) && !garageAutoPlayed) {
+          garageAutoPlayed = true;
+          garageAutoTimer = window.setTimeout(() => { garageAutoTimer = null; playGarageSequence(false); }, 420);
+          garageObserver.disconnect();
+        }
+      }, {threshold:.25, rootMargin:'0px 0px -35px 0px'});
+      garageObserver.observe(garageScene);
+    }
+  }
 
   // Scroll progress, sticky header tone, and back-to-top visibility.
   const progressBar = document.querySelector('.scroll-progress span');

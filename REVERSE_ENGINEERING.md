@@ -47,3 +47,8 @@ The hero and detail images are third-party illustrative reference imagery. They 
 - Reduced-motion preferences are supported.
 
 Before going live, confirm the company logo, exact wording/service area, approved images, phone/address, contact email and form destination with 88 Windows & Doors.
+
+
+## December 20, 2026 — interaction expansion
+
+Added a scroll-triggered reveal pass for standalone content elements and a new interactive garage-door section. The garage animation uses six discrete frame states to illustrate the sectional panels lifting, bending into the overhead path and sliding into the open position. All controls work locally in the front end; the diagram is an illustrative motion concept and does not control a physical garage-door opener.
